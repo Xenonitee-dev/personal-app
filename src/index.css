@@ -1,0 +1,496 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ==========================================================================
+   ANOINTED — Exact extension.textmode.art Font, Palette & Motion System
+   Fonts: Monogram Extended (Regular & Italic) + JetBrains Mono fallback
+   Palette: Exact #0a0a0a ink, #f2f2ec bone paper, #5a5a56 rules, #b11226 crimson
+   Motion: 0.12s fast / 0.18s state / 0.28s section · cubic-bezier(0.22, 1, 0.36, 1)
+   ========================================================================== */
+
+@font-face {
+  font-family: 'Monogram Extended';
+  src: url('./assets/fonts/monogram-extended.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Monogram Extended';
+  src: url('./assets/fonts/monogram-extended-italic.woff2') format('woff2');
+  font-weight: 400;
+  font-style: italic;
+  font-display: swap;
+}
+
+:root {
+  /* Light Mode — Exact extension.textmode.art Inverted Bone Paper Aesthetic */
+  --tm-color-black: #0a0a0a;
+  --tm-color-black-raised: #101010;
+  --tm-color-black-elevated: #171717;
+  --tm-color-white: #f2f2ec;
+  --tm-color-white-muted: #d8d8d2;
+  --tm-color-gray: #9a9a95;
+  --tm-color-gray-dark: #343432;
+  --tm-color-line: #5a5a56;
+  --tm-color-line-muted: #292927;
+  --tm-color-crimson: #b11226;
+  --tm-color-crimson-readable: #ef4960;
+
+  --bg-canvas: #f2f2ec;
+  --bg-surface: #f2f2ec;
+  --bg-subtle: #e7e7df;
+  --bg-hover: #dcdcd3;
+
+  --border-hairline: #c6c6bd;
+  --border-rule: #5a5a56;
+  --border-strong: #0a0a0a;
+
+  --text-primary: #0a0a0a;
+  --text-secondary: #343432;
+  --text-muted: #5a5a56;
+
+  --invert-bg: #0a0a0a;
+  --invert-fg: #f2f2ec;
+
+  --accent: #b11226;
+  --accent-hover: #8f0d1d;
+  --accent-soft: rgba(177, 18, 38, 0.1);
+  --accent-fg: #f2f2ec;
+
+  --success: #15803d;
+  --warning: #92400e;
+
+  /* Calendar Category Accents (Light Mode — High Contrast on Bone Paper) */
+  --cat-health: #15803d;
+  --cat-money: #b45309;
+  --cat-learning: #1d4ed8;
+  --cat-projects: #b11226;
+  --cat-personal: #6d28d9;
+
+  /* ASCII Field Palette (Light Mode) */
+  --ascii-glyph-dim: rgba(10, 10, 10, 0.18);
+  --ascii-glyph-mid: rgba(10, 10, 10, 0.45);
+  --ascii-glyph-hot: rgba(177, 18, 38, 0.92);
+
+  /* Exact Font Stack */
+  --font-display: 'Monogram Extended', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'Monogram Extended', 'JetBrains Mono', ui-monospace, monospace;
+  --font-prose: 'Monogram Extended', 'JetBrains Mono', ui-monospace, monospace;
+  --font-code: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Sharp Zero-Radius TUI Geometry */
+  --radius-sm: 0px;
+  --radius-md: 0px;
+  --radius-lg: 0px;
+  --radius-panel: 0px;
+  --radius-control: 0px;
+
+  /* Dynamic Box Transparency & Blur Tokens (controlled live by Settings) */
+  --box-surface-bg: var(--bg-surface);
+  --box-subtle-bg: var(--bg-subtle);
+  --nav-surface-bg: var(--bg-surface);
+  --box-backdrop-blur: 0px;
+  --nav-backdrop-blur: 0px;
+  --box-shadow-glass: none;
+  --text-readability-shadow: none;
+
+  /* Modal architectural offset */
+  --shadow-modal: 8px 8px 0px 0px #0a0a0a;
+
+  /* Exact extension.textmode.art Motion Curve & Timing */
+  --ease-standard: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 120ms;
+  --duration-state: 180ms;
+  --duration-section: 280ms;
+}
+
+.dark {
+  /* Dark Mode — Exact extension.textmode.art Ink & Bone Paper Canvas */
+  --bg-canvas: #0a0a0a;
+  --bg-surface: #101010;
+  --bg-subtle: #171717;
+  --bg-hover: #21211f;
+
+  --border-hairline: #292927;
+  --border-rule: #5a5a56;
+  --border-strong: #f2f2ec;
+
+  --text-primary: #f2f2ec;
+  --text-secondary: #d8d8d2;
+  --text-muted: #9a9a95;
+
+  --invert-bg: #f2f2ec;
+  --invert-fg: #0a0a0a;
+
+  --accent: #ef4960;
+  --accent-hover: #ff6479;
+  --accent-soft: rgba(239, 73, 96, 0.14);
+  --accent-fg: #0a0a0a;
+
+  --success: #4ade80;
+  --warning: #fbbf24;
+
+  /* Calendar Category Accents (Dark Mode — High Contrast on Obsidian Ink) */
+  --cat-health: #4ade80;
+  --cat-money: #fbbf24;
+  --cat-learning: #60a5fa;
+  --cat-projects: #ef4960;
+  --cat-personal: #c084fc;
+
+  /* ASCII Field Palette (Dark Mode) */
+  --ascii-glyph-dim: rgba(242, 242, 236, 0.16);
+  --ascii-glyph-mid: rgba(242, 242, 236, 0.48);
+  --ascii-glyph-hot: rgba(239, 73, 96, 0.95);
+
+  --shadow-modal: 8px 8px 0px 0px #f2f2ec;
+}
+
+/* ==========================================================================
+   WEBSITE STYLE PRESETS: Classic · Glass · Textmode
+   ========================================================================== */
+
+html[data-style-base="glass"] {
+  --font-display: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-prose: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, monospace;
+  --radius-panel: 10px;
+  --radius-control: 6px;
+  --shadow-modal: 0 24px 64px -12px rgba(0, 0, 0, 0.42);
+  --box-shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.45), 0 8px 28px -12px rgba(10, 15, 25, 0.14);
+  --ease-standard: cubic-bezier(0.16, 1, 0.3, 1);
+  --duration-fast: 150ms;
+  --duration-state: 230ms;
+  --duration-section: 320ms;
+  -webkit-font-smoothing: antialiased;
+}
+
+html.dark[data-style-base="glass"] {
+  --box-shadow-glass: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 12px 34px -14px rgba(0, 0, 0, 0.55);
+}
+
+html[data-style-base="glass"] body {
+  font-size: 0.96rem;
+  line-height: 1.4;
+}
+
+html[data-style-base="textmode"] {
+  --font-display: 'Monogram Extended', 'JetBrains Mono', ui-monospace, monospace;
+  --font-mono: 'JetBrains Mono', 'Monogram Extended', ui-monospace, monospace;
+  --font-prose: 'JetBrains Mono', 'Monogram Extended', ui-monospace, monospace;
+  --radius-panel: 0px;
+  --radius-control: 0px;
+  --ease-standard: cubic-bezier(0.2, 0.9, 0.3, 1);
+  --duration-fast: 90ms;
+  --duration-state: 140ms;
+  --duration-section: 200ms;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-display);
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-synthesis: none;
+    -webkit-font-smoothing: none;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: geometricPrecision;
+    color-scheme: light;
+  }
+
+  html.dark {
+    color-scheme: dark;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100dvh;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-size: 1.125rem;
+    line-height: 1.15;
+    transition:
+      background-color var(--duration-state) var(--ease-standard),
+      color var(--duration-state) var(--ease-standard);
+  }
+
+  ::selection {
+    background: var(--invert-bg);
+    color: var(--invert-fg);
+  }
+
+  button,
+  input,
+  textarea,
+  select {
+    font-family: inherit;
+    font-weight: 400;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  strong {
+    font-weight: 400;
+  }
+
+  html[data-style-base="glass"] h1,
+  html[data-style-base="glass"] h2,
+  html[data-style-base="glass"] h3,
+  html[data-style-base="glass"] strong {
+    font-weight: 600;
+  }
+
+  .font-mono {
+    font-family: var(--font-mono);
+  }
+
+  .font-prose {
+    font-family: var(--font-prose);
+  }
+
+  .font-code {
+    font-family: var(--font-code);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--border-strong);
+    outline-offset: 2px;
+    border-radius: var(--radius-control);
+  }
+}
+
+/* Core structural panel — responds live to Box Transparency, Blur, Border Brightness & Website Style */
+.surface-panel {
+  position: relative;
+  background-color: var(--box-surface-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--box-shadow-glass);
+  backdrop-filter: blur(var(--box-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--box-backdrop-blur));
+  text-shadow: var(--text-readability-shadow);
+  transition:
+    background-color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard),
+    border-radius var(--duration-state) var(--ease-standard),
+    backdrop-filter var(--duration-state) var(--ease-standard),
+    box-shadow var(--duration-state) var(--ease-standard),
+    color var(--duration-state) var(--ease-standard);
+}
+
+.surface-subtle {
+  background-color: var(--box-subtle-bg);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-control);
+  backdrop-filter: blur(var(--box-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--box-backdrop-blur));
+  text-shadow: var(--text-readability-shadow);
+  transition:
+    background-color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard),
+    border-radius var(--duration-state) var(--ease-standard),
+    color var(--duration-state) var(--ease-standard);
+}
+
+/* Modal / Popup panels inherit transparency + frosted glass */
+.modal-panel {
+  background-color: var(--box-surface-bg);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-panel);
+  box-shadow: var(--shadow-modal);
+  backdrop-filter: blur(max(var(--box-backdrop-blur), 12px));
+  -webkit-backdrop-filter: blur(max(var(--box-backdrop-blur), 12px));
+  text-shadow: var(--text-readability-shadow);
+  transition:
+    background-color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard),
+    border-radius var(--duration-state) var(--ease-standard);
+}
+
+/* Sidebar, Mobile Top Bar, Mobile Bottom Bar */
+.wallpaper-chrome {
+  background-color: var(--nav-surface-bg);
+  backdrop-filter: blur(var(--nav-backdrop-blur));
+  -webkit-backdrop-filter: blur(var(--nav-backdrop-blur));
+  text-shadow: var(--text-readability-shadow);
+  transition:
+    background-color var(--duration-state) var(--ease-standard),
+    border-color var(--duration-state) var(--ease-standard),
+    backdrop-filter var(--duration-state) var(--ease-standard);
+}
+
+/* Textmode Website Style subtle corner reticle marks on panels */
+html[data-style-base="textmode"] .surface-panel::before {
+  content: '+';
+  position: absolute;
+  top: -1px;
+  left: -1px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--accent);
+  pointer-events: none;
+  transform: translate(-35%, -45%);
+  z-index: 2;
+}
+
+html[data-style-base="textmode"] .surface-panel::after {
+  content: '+';
+  position: absolute;
+  bottom: -1px;
+  right: -1px;
+  font-family: var(--font-code);
+  font-size: 10px;
+  line-height: 1;
+  color: var(--accent);
+  pointer-events: none;
+  transform: translate(35%, 45%);
+  z-index: 2;
+}
+
+html[data-wallpaper-active="true"] body {
+  background-color: transparent;
+}
+
+/* When boxes are highly transparent & readability protection is active, add subtle text contrast backing */
+html[data-readability-veil="true"] .surface-panel,
+html[data-readability-veil="true"] .modal-panel,
+html[data-readability-veil="true"] .wallpaper-chrome {
+  background-image: linear-gradient(
+    180deg,
+    rgba(242, 242, 236, 0.16) 0%,
+    rgba(242, 242, 236, 0.12) 100%
+  );
+}
+
+html.dark[data-readability-veil="true"] .surface-panel,
+html.dark[data-readability-veil="true"] .modal-panel,
+html.dark[data-readability-veil="true"] .wallpaper-chrome {
+  background-image: linear-gradient(
+    180deg,
+    rgba(6, 6, 8, 0.28) 0%,
+    rgba(6, 6, 8, 0.22) 100%
+  );
+}
+
+/* Architectural range slider synced to active accent color */
+.textmode-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: var(--bg-subtle);
+  border: 1px solid var(--border-rule);
+  border-radius: var(--radius-control);
+  cursor: pointer;
+}
+
+.textmode-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 20px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-standard);
+}
+
+.textmode-slider::-moz-range-thumb {
+  width: 16px;
+  height: 20px;
+  border-radius: var(--radius-control);
+  background: var(--accent);
+  border: 1px solid var(--border-strong);
+  cursor: pointer;
+}
+
+.interactive-transition {
+  transition-property: background-color, border-color, color, opacity, transform;
+  transition-duration: var(--duration-fast);
+  transition-timing-function: var(--ease-standard);
+}
+
+.tnum {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle CRT scanline sheen inside the live ASCII stage */
+.textmode-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(10, 10, 10, 0.05) 2px,
+    rgba(10, 10, 10, 0.05) 4px
+  );
+}
+
+.dark .textmode-scanlines {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(242, 242, 236, 0.03) 2px,
+    rgba(242, 242, 236, 0.03) 4px
+  );
+}
+
+/* Retro Terminal Global Effects Overlays (lightweight composited layers) */
+.fx-scanlines-layer {
+  background-image: repeating-linear-gradient(
+    to bottom,
+    transparent 0px,
+    transparent 2px,
+    rgba(0, 0, 0, 0.42) 2px,
+    rgba(0, 0, 0, 0.42) 4px
+  );
+}
+
+.fx-crt-layer {
+  box-shadow:
+    inset 0 0 90px rgba(0, 0, 0, 0.65),
+    inset 0 0 24px rgba(0, 0, 0, 0.45);
+  background: radial-gradient(
+    ellipse at center,
+    transparent 56%,
+    rgba(0, 0, 0, 0.55) 100%
+  );
+}
+
+.fx-grain-layer {
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.55'/%3E%3C/svg%3E");
+  background-size: 180px 180px;
+}
+
+@keyframes textmode-blink {
+  0%, 49% {
+    opacity: 1;
+  }
+  50%, 100% {
+    opacity: 0;
+  }
+}
+
+.textmode-cursor {
+  animation: textmode-blink 1.05s steps(1, end) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .textmode-cursor {
+    animation: none !important;
+    opacity: 1 !important;
+  }
+}

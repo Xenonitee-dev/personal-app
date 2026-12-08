@@ -1,0 +1,6 @@
+{
+  "name": "Monograph",
+  "description": "A minimalist personal life-tracking app for daily goals, top priorities, habit streaks, mood check-ins, and tagged journaling.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
